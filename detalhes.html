@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Clima - MeteoApp</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- CSS Personalizado -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Cabeçalho / Navbar -->
+    <nav class="navbar navbar-expand-lg border-bottom shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+                <i class="bi bi-cloud-sun-fill text-primary fs-4"></i>
+                <span>MeteoApp</span>
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <button id="themeToggle" class="btn btn-outline-secondary rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;" title="Alternar Tema">
+                    <i id="themeIcon" class="bi bi-sun-fill"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="container my-5 flex-grow-1">
+        <!-- Botão de Retorno -->
+        <div class="mb-4">
+            <a href="index.html" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                <i class="bi bi-arrow-left"></i> Voltar à Pesquisa
+            </a>
+        </div>
+
+        <!-- Área de Alertas -->
+        <div id="alertContainer"></div>
+
+        <!-- Indicador de Carregamento -->
+        <div id="loadingSpinner" class="text-center py-5 d-none">
+            <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                <span class="visually-hidden">Carregando detalhes...</span>
+            </div>
+            <p class="text-muted mt-3">Carregando informações meteorológicas...</p>
+        </div>
+
+        <!-- Card de Detalhes do Clima -->
+        <div id="detailsCard" class="card details-surface shadow-lg border-0 rounded-4 p-4 d-none">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <div class="d-flex flex-wrap gap-2 mb-2">
+                        <span id="cityContinent" class="badge bg-secondary px-3 py-2 text-uppercase tracking-wider">Continente</span>
+                        <span id="cityCountry" class="badge bg-primary px-3 py-2 text-uppercase tracking-wider">País</span>
+                    </div>
+                    <h1 id="cityName" class="display-5 fw-bold mb-1">Nome da Cidade</h1>
+                    <p id="cityRegion" class="text-muted fs-5 mb-3">Região / Estado</p>
+                    <div class="d-flex align-items-center gap-3">
+                        <span id="currentTemp" class="display-3 fw-bold text-primary">--°C</span>
+                        <div>
+                            <p id="weatherDescription" class="fs-5 fw-semibold mb-0">Condição do tempo</p>
+                            <p id="observationTime" class="text-muted small mb-0">Atualizado agora</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="p-3 border rounded-3 metric-box h-100">
+                                <div class="d-flex align-items-center gap-2 text-muted mb-1">
+                                    <i class="bi bi-wind fs-5"></i>
+                                    <span>Vento (10m)</span>
+                                </div>
+                                <h4 id="windSpeed" class="fw-bold mb-0">-- km/h</h4>
+                                <small id="windDirection" class="text-muted">--</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 border rounded-3 metric-box h-100">
+                                <div class="d-flex align-items-center gap-2 text-muted mb-1">
+                                    <i class="bi bi-compass fs-5"></i>
+                                    <span>Coordenadas Reais</span>
+                                </div>
+                                <h6 id="cityCoords" class="fw-bold mb-0 font-monospace text-break">--</h6>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 border rounded-3 metric-box h-100">
+                                <div class="d-flex align-items-center gap-2 text-muted mb-1">
+                                    <i class="bi bi-globe fs-5"></i>
+                                    <span>Fuso Horário</span>
+                                </div>
+                                <h5 id="cityTimezone" class="fw-bold mb-0">--</h5>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 border rounded-3 metric-box h-100">
+                                <div class="d-flex align-items-center gap-2 text-muted mb-1">
+                                    <i class="bi bi-flag fs-5"></i>
+                                    <span>Elevação (Altitude)</span>
+                                </div>
+                                <h5 id="cityElevation" class="fw-bold mb-0">-- m</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="border-top py-4 text-center text-muted">
+        <div class="container">
+            <p class="mb-0">Desenvolvido com Open-Meteo API e Bootstrap 5 &bull; Avaliação UNASP</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Script de Detalhes -->
+    <script src="js/detalhes.js"></script>
+</body>
+</html>
